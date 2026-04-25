@@ -354,6 +354,7 @@ function App() {
             campaigns={campaigns}
             selectedCampaign={selectedCampaign}
             progressItems={progressItems}
+            participants={participants}
             onSelectCampaign={setSelectedCampaignId}
             onCreateCampaign={handleCreateCampaign}
             onRefreshProgress={handleRefreshProgress}

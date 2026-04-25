@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-
+console.log("MONGO URI:", process.env.MONGODB_URI);
 async function connectDatabase() {
   const mongoUri = process.env.MONGODB_URI;
 

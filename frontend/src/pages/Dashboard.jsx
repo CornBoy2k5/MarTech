@@ -20,6 +20,7 @@ export default function Dashboard({
   campaigns,
   selectedCampaign,
   progressItems,
+  participants = [],
   onSelectCampaign,
   onCreateCampaign,
   onRefreshProgress,
@@ -43,6 +44,16 @@ export default function Dashboard({
   const [selectedCreatorId, setSelectedCreatorId] = useState("");
   const [selectedProgressStatus, setSelectedProgressStatus] = useState("content_in_progress");
   const [note, setNote] = useState("");
+
+  const [creatorToAdd, setCreatorToAdd] = useState("");
+
+  const creatorsAvailableToAdd = useMemo(() => {
+    return participants.filter(
+      (user) =>
+        user.role === "creator" &&
+        !progressItems.some((item) => String(item.creatorId?._id || item.creatorId) === String(user._id))
+    );
+  }, [participants, progressItems]);
 
   const stats = useMemo(() => {
     return {
@@ -69,6 +80,18 @@ export default function Dashboard({
     });
 
     setNote("");
+    await onRefreshProgress(selectedCampaign._id);
+  };
+
+  const handleAddCreator = async () => {
+    if (!selectedCampaign || !creatorToAdd) return;
+
+    await onUpsertProgress(selectedCampaign._id, creatorToAdd, {
+      progressStatus: "content_in_progress",
+      note: "Added to campaign",
+    });
+
+    setCreatorToAdd("");
     await onRefreshProgress(selectedCampaign._id);
   };
 
@@ -259,6 +282,32 @@ export default function Dashboard({
                       className="px-3 py-2 rounded bg-cyan-600 hover:bg-cyan-500"
                     >
                       Update
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {currentUser.role === "brand" && creatorsAvailableToAdd.length > 0 && (
+                <div className="space-y-2 border border-slate-800 rounded-lg p-3 bg-slate-950/50">
+                  <p className="text-sm text-slate-300">Them Creator vao Campaign</p>
+                  <div className="flex gap-2">
+                    <select
+                      value={creatorToAdd}
+                      onChange={(e) => setCreatorToAdd(e.target.value)}
+                      className="flex-1 rounded bg-slate-800 border border-slate-700 p-2"
+                    >
+                      <option value="">-- Chon creator --</option>
+                      {creatorsAvailableToAdd.map((user) => (
+                        <option key={user._id} value={user._id}>
+                          {user.name} ({user.email})
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      onClick={handleAddCreator}
+                      className="px-3 py-2 rounded bg-emerald-600 hover:bg-emerald-500"
+                    >
+                      Add
                     </button>
                   </div>
                 </div>

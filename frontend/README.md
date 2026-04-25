@@ -35,16 +35,13 @@ npm install
 Tao file `backend/.env` voi noi dung toi thieu:
 
 ```env
+MONGODB_URI=mongodb+srv://jan123444:jan123444@cluster0.wjzifq9.mongodb.net/influencer_platform?retryWrites=true&w=majority&appName=Cluster0
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/influencer_platform
-
-JWT_SECRET=your_access_secret
-JWT_EXPIRES_IN=15m
-JWT_REFRESH_SECRET=your_refresh_secret
-JWT_REFRESH_EXPIRES_IN=7d
-
 CORS_ORIGIN=http://localhost:5173
-```
+JWT_SECRET=change_this_secret_in_production
+JWT_EXPIRES_IN=7d
+JWT_REFRESH_SECRET=change_this_refresh_secret_in_production
+JWT_REFRESH_EXPIRES_IN=30d
 
 Chay backend:
 
